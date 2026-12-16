@@ -39,7 +39,7 @@ own from the anchor watch paper and keep another anchor alarm running until you 
 | `reference/` | Python reference models of boat time and the monitoring-host watch, and their tests |
 | `test_host/` | PC host tests of the C modules |
 | `tools/` | `ota_push.py` (signed OTA), test-vector generators |
-| `wiki/` | hardware facts with sources, the alarm output |
+| `wiki/` | design wiki, start at [wiki/Home.md](wiki/Home.md) |
 | `docs/` | the watch interface; clock mock-ups |
 
 GPL-3.0, see LICENSE.

@@ -1,15 +1,12 @@
 <!--
-Purpose: Every hardware fact the firmware relies on, with its source (clean room), plus the findings
-  that changed the spec.
-Version: v3 (2026-10-07) - v3: installation / rebuild section, GPIO + expander use table, DO1 now wired to AL-13,
-  pointers to Lee's PPT and Ship's Automation records (rebuild-from-spec pass). v2 (2026-10-02) - v2: DO0 circuit + terminal block read from the schematic; power + terminals as
-  installed (Lee 10-02); chip as found by esptool. v1: step 2 facts
-Scope: PRODUCTION - doc of the live anchor box (private GitHub repo hutchel/AnchorAlarm).
-Architecture: anchor-box wiki page; code in main/board.c (pins, timings), ch422g.c, gt911.c.
+Purpose: Design wiki page of the anchor box (public edition).
+Scope: generated from the private wiki by tools/publish - do not hand-edit.
 Invocation: n/a (reference doc)
 -->
 
 # Hardware - Waveshare ESP32-S3-Touch-LCD-4.3B
+
+> Public edition: the anchor watch itself is not included. Where this page says what the watch does, it describes the private watch; this code ships a stub (see [the interface](../docs/Watch-Interface.md)).
 
 Sources (no others): [W] Waveshare wiki page ESP32-S3-Touch-LCD-4.3B; [S] Waveshare schematic
 ESP32-S3-Touch-LCD-4.3B-Sch.pdf (Altium, 2024-10-23); [E] ESPHome `rpi_dpi_rgb` docs, Waveshare 4.3 example;
@@ -66,16 +63,15 @@ panel (16 MHz PCLK, one PSRAM frame buffer, 800 x 10 px bounce buffer) -> later 
 | Item | As built | Source |
 |---|---|---|
 | Location | on the post beside the nav desk, at the foot of the companionway ladder (NOT the helm - older docs and many file headers say helm, wrong) | Lee 10-06 (CHECKPOINT) |
-| Power | VIN / GND on terminal block P1 from the NMEA 2000 drop; the N2K bus is fed from the Always On Bus. Cycling bus power also drops the MSC-10 | Lee 10-02 (Hardware power row); recall: PPT slide 29 'Always On Bus' (projected layout - verify on the slide) |
+| Power | VIN / GND on terminal block P1 from the NMEA 2000 drop; the N2K bus is fed from the Always On Bus. Cycling bus power also drops the MSC-10 | Lee 10-02 (Hardware power row) |
 | N2K data | P1 terminals L (CANL) / H (CANH); on-board 120-ohm switch OFF (metered, ANQ-12) | Lee 10-02; CHECKPOINT ANQ-12 |
 | N2K drop cable, connector, shield / drain | not recorded | **ASSUMED - ask Lee** (ANQ-12 also notes the shield single-point ground is still to cite) |
 | DO0 | DO0 + GND (P1) -> CAMS Master Alarm Panel input AL-12 'Anchor Drag' = Aqualarm terminal 11; the Pi taps the same line on S2-DI4 (W05, wired + proven 10-06, F-202) | Lee 10-02 (ANC-17); Ship's Automation io-relay-master.md:45 (C1, the two numberings), io_master.yml:76 / :107 |
 | DO1 | DO1 + GND (P1) -> panel input AL-13 'Automation' = Aqualarm terminal 13; wired by Lee, proven 10-05 (a panel-side input mis-wire found and swapped by Lee during the test) | CHECKPOINT State (10-05); io_master.yml:3 v1.10, :108 |
-| Wire gauge / route / labels of the DO0 / DO1 runs | not recorded | **ASSUMED - ask Lee**; the as-built is Lee's PPT - recall hits 'Anchor Drag' on slides 9 (panel), 18 and 19 (nav station, near 'Power 12 VDC', 'YD Electronic Switch'), 20 ('Anchor Drag Monitor') - verify on the slides |
 | GND reference | the outputs' emitters are on board GND = the N2K drop's negative, so the panel input and the N2K supply share a ground through the box | schematic [S] (Outputs row) - consequence, not a measured fact |
 | Enclosure / mounting hardware | not recorded | **ASSUMED - ask Lee** |
 | RTC coin cell (CR927) fitted? | not recorded; the firmware does not use the RTC either way | ASSUMED - ask Lee (only matters if the RTC is ever used) |
-| Chip as found | ESP32-S3 rev 0.2, 16 MB flash, 8 MB octal PSRAM, MAC 98:A3:16:D9:EE:2C | esptool 10-02 (Build-Flash-Test) |
+| Chip as found | ESP32-S3 rev 0.2, 16 MB flash, 8 MB octal PSRAM | esptool 10-02 (Build-Flash-Test) |
 
 ## Replacing the box
 

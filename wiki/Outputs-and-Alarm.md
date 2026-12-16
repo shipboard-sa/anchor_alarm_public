@@ -1,15 +1,12 @@
 <!--
-Purpose: The box's isolated outputs - what is wired, what drives them, when they switch, why they are OFF at
-  power-up, and how the alarm path was proven.
-Version: v5 (2026-10-21) - v5: ANQ-18 = before departure (Lee 10-21); stale-record pointer -> ANQ-06. v4 (2026-10-07) - v4: DO1 -> AL-13 wired + proven 10-05; S2-DI4 tap wired + proven 10-06; panel terminal
-  numbering; DO1 test; who switches the outputs (rebuild-from-spec pass). v3 (2026-10-03) - v3: DO1 = monitoring host down -> AL-13 (ANC-25). v2: DO0 = the panel alarm as wired (ANC-17), circuit from the schematic, MUTE / DISARM
-  rule (ANC-23), wiring test 10-02. v1: DO1 panel / DO0 buzzer plan
-Scope: PRODUCTION - doc of the live anchor box (private GitHub repo hutchel/AnchorAlarm).
-Architecture: anchor-box wiki page; code in main/watch_ctl.c + hostwatch_ctl.c (when), board.c / ch422g.c (how).
+Purpose: Design wiki page of the anchor box (public edition).
+Scope: generated from the private wiki by tools/publish - do not hand-edit.
 Invocation: n/a (reference doc)
 -->
 
 # Outputs and alarm
+
+> Public edition: the anchor watch itself is not included. Where this page says what the watch does, it describes the private watch; this code ships a stub (see [the interface](../docs/Watch-Interface.md)).
 
 | Output | Wired to (Lee at the box, 10-02) | On when |
 |---|---|---|
@@ -55,4 +52,4 @@ DO1 -> AL-13 was proven 10-05 with the monitor test build (`sdkconfig.hwtest`, [
 
 The panel's Anchor Drag input is a pull-to-ground contact, which DO0 matches. Interface changes are recorded on
 both sides (CLAUDE.md). Ship's Automation io_master.yml is updated (AL-12 = DO0, AL-13 = DO1); still wrong:
-~~mx-inv task #900~~ **retired 10-24 (ANQ-06 closed 12-02).** spec/04-Interfaces/devices.md:105 reference now stale.
+
